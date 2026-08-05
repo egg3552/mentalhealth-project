@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://egg3552.github.io/flagstone-project/sitemap.xml
+Sitemap: https://egg3552.github.io/mentalhealth-project/sitemap.xml

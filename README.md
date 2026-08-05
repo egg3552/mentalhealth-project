@@ -39,6 +39,6 @@ Support information was last reviewed on 5 August 2026 against official NHS, NHS
 
 The repository is structured for static hosting. The canonical address and sitemap currently target:
 
-`https://egg3552.github.io/flagstone-project/`
+`https://egg3552.github.io/mentalhealth-project/`
 
 GitHub Pages must be enabled for the repository before that address will work.
