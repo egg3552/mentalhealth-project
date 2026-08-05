@@ -1,571 +1,1210 @@
-/* Custom CSS for Mental Health Awareness Website */
-
-/* CSS Variables - Define reusable color values that can be used throughout the stylesheet */
 :root {
-    --primary-color: #6c63ff;     /* Main purple color used for buttons and accents */
-    --secondary-color: #4CAF50;   /* Green color for success elements */
-    --accent-color: #FFB74D;      /* Orange color for highlights */
-    --calm-blue: #E3F2FD;         /* Light blue for card backgrounds */
-    --soft-green: #E8F5E8;        /* Light green for card backgrounds */
-    --gentle-purple: #F3E5F5;     /* Light purple for card backgrounds */
-    --warm-peach: #FFF3E0;        /* Light orange for card backgrounds */
-    --text-dark: #2C3E50;         /* Dark color for main text */
-    --text-light: #6C757D;        /* Lighter color for secondary text */
+    --ink: #18312d;
+    --ink-soft: #4e625e;
+    --paper: #f8f5ef;
+    --surface: #fffdf9;
+    --surface-strong: #ffffff;
+    --green: #176b5b;
+    --green-dark: #0d4d42;
+    --green-deep: #0a3932;
+    --sage: #dfece5;
+    --sage-light: #eef5f1;
+    --line: #cfdcd6;
+    --peach: #f3dfd2;
+    --amber: #f2e2b7;
+    --red: #8d342f;
+    --red-dark: #6e2724;
+    --white: #ffffff;
+    --shadow-sm: 0 10px 30px rgba(24, 49, 45, 0.08);
+    --shadow-lg: 0 28px 70px rgba(24, 49, 45, 0.13);
+    --radius-sm: 0.75rem;
+    --radius-md: 1.25rem;
+    --radius-lg: 2rem;
+    --shell: min(1160px, calc(100% - 2.5rem));
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: var(--text-dark);
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Inter, Aptos, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
 }
 
-/* Navigation */
-.navbar-brand {
-    font-size: 1.5rem;
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
 }
 
-.navbar-nav .nav-link {
-    font-weight: 500;
-    color: var(--text-dark) !important;
-    transition: color 0.3s ease;
+img,
+svg {
+    display: block;
+    max-width: 100%;
 }
 
-.navbar-nav .nav-link:hover {
-    color: var(--primary-color) !important;
+a {
+    color: inherit;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
 }
 
-/* Hero section - Full-screen banner area at top of page */
-.hero-section {
-    /* Linear gradient creates a smooth color transition from left to right */
-    background: linear-gradient(135deg, var(--primary-color) 0%, #667eea 100%);
-    min-height: 100vh;          /* 100vh = 100% of viewport height (full screen) */
-    display: flex;              /* Flexbox allows easy centering of content */
-    align-items: center;        /* Centers content vertically */
-    position: relative;         /* Allows positioning of child elements */
-    overflow: hidden;           /* Hides any content that extends beyond boundaries */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Decorative background pattern for hero section using CSS pseudo-element */
-.hero-section::before {
-    content: '';                   /* Creates an empty element */
-    position: absolute;            /* Positions it over the background */
+button {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Baskerville, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+}
+
+h1 {
+    max-width: 12ch;
+    margin-bottom: 1.5rem;
+    font-size: clamp(3rem, 7vw, 6.4rem);
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.35rem, 4.8vw, 4.5rem);
+}
+
+h3 {
+    margin-bottom: 0.7rem;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.shell {
+    width: var(--shell);
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--white);
+    color: var(--green-deep);
+    font-weight: 700;
+    transform: translateY(-150%);
+    transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--green);
+}
+
+.emergency-bar {
+    background: var(--red-dark);
+    color: var(--white);
+    font-size: 0.9rem;
+}
+
+.emergency-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.9rem;
+    padding-block: 0.45rem;
+}
+
+.emergency-bar p {
+    margin: 0;
+}
+
+.emergency-bar a {
+    font-weight: 700;
+}
+
+.emergency-bar__link {
+    flex: none;
+}
+
+.site-header {
+    position: sticky;
     top: 0;
-    left: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(207, 220, 214, 0.8);
+    background: rgba(248, 245, 239, 0.94);
+    backdrop-filter: blur(14px);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 5.2rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--green-dark);
+    text-decoration: none;
+}
+
+.brand__mark {
+    flex: 0 0 auto;
+}
+
+.brand span {
+    display: grid;
+    line-height: 1.15;
+}
+
+.brand strong {
+    font-size: 1.04rem;
+    letter-spacing: -0.01em;
+}
+
+.brand small {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.primary-navigation {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+}
+
+.primary-navigation a {
+    position: relative;
+    padding-block: 0.45rem;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.primary-navigation a::after {
+    content: '';
+    position: absolute;
     right: 0;
     bottom: 0;
-    /* Creates a subtle white triangle pattern using inline SVG */
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,800 1000,1000"/></svg>');
-    background-size: cover;        /* Makes pattern cover entire area */
-    pointer-events: none;          /* Allows clicking through the pattern */
+    left: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
 }
 
-/* Container for hero content to appear above background pattern */
-.hero-content {
-    position: relative;            /* Positions above the background pattern */
-    z-index: 2;                   /* Makes sure it appears on top */
+.primary-navigation a:hover::after,
+.primary-navigation a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
-/* Main heading in hero section */
-.hero-section h1 {
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);  /* Adds shadow for readability */
-    animation: fadeInUp 1s ease-out;            /* Slides up when page loads */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
 }
 
-/* Paragraph text in hero section */
-.hero-section p {
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);  /* Lighter shadow than heading */
-    animation: fadeInUp 1s ease-out 0.3s both; /* Slides up after heading */
+.nav-toggle__label {
+    font-size: 0.85rem;
+    font-weight: 700;
 }
 
-/* Container for hero buttons */
-.hero-buttons {
-    animation: fadeInUp 1s ease-out 0.6s both; /* Slides up last */
+.nav-toggle__icon {
+    display: grid;
+    width: 18px;
+    gap: 4px;
 }
 
-/* Styling for buttons in hero section */
-.hero-buttons .btn {
-    border-radius: 50px;          /* Makes buttons very rounded */
-    padding: 12px 30px;           /* Space inside buttons */
-    font-weight: 600;             /* Makes text bold */
-    text-transform: uppercase;     /* Makes text ALL CAPS */
-    letter-spacing: 1px;          /* Adds space between letters */
-    transition: all 0.3s ease;    /* Smooth animation for hover effects */
+.nav-toggle__icon span {
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 180ms ease, opacity 180ms ease;
 }
 
-/* What happens when you hover over hero buttons */
-.hero-buttons .btn:hover {
-    transform: translateY(-2px);  /* Moves button up slightly */
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);  /* Adds shadow underneath */
+.nav-toggle[aria-expanded='true'] .nav-toggle__icon span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
 }
 
-/* Cards for tips */
-.tip-card {
-    transition: all 0.3s ease;
-    border-radius: 15px;
-    background: white;
+.nav-toggle[aria-expanded='true'] .nav-toggle__icon span:nth-child(2) {
+    opacity: 0;
 }
 
-/* Card hover effects using CSS transforms */
-.tip-card:hover {
-    /* translateY moves element up/down, negative values move up */
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+.nav-toggle[aria-expanded='true'] .nav-toggle__icon span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
-.tip-icon {
-    transition: transform 0.3s ease;
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(5rem, 10vw, 9rem);
+    background:
+        radial-gradient(circle at 4% 8%, rgba(243, 223, 210, 0.82), transparent 28rem),
+        radial-gradient(circle at 95% 82%, rgba(223, 236, 229, 0.95), transparent 32rem),
+        var(--paper);
 }
 
-.tip-card:hover .tip-icon {
-    /* scale() makes elements bigger/smaller, 1.1 = 10% larger */
-    transform: scale(1.1);
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(23, 107, 91, 0.15);
+    border-radius: 50%;
 }
 
-/* nth-child selectors - Apply different styles to every 3rd card for variety */
-.tip-card:nth-child(3n+1) {
-    /* 3n+1 targets 1st, 4th, 7th cards, etc. */
-    background: linear-gradient(135deg, var(--calm-blue) 0%, white 100%);
+.hero::before {
+    top: -18rem;
+    right: -12rem;
+    width: 46rem;
+    height: 46rem;
 }
 
-.tip-card:nth-child(3n+2) {
-    /* 3n+2 targets 2nd, 5th, 8th cards, etc. */
-    background: linear-gradient(135deg, var(--soft-green) 0%, white 100%);
+.hero::after {
+    right: 10rem;
+    bottom: -23rem;
+    width: 36rem;
+    height: 36rem;
 }
 
-.tip-card:nth-child(3n+3) {
-    /* 3n+3 targets 3rd, 6th, 9th cards, etc. */
-    background: linear-gradient(135deg, var(--gentle-purple) 0%, white 100%);
+.hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.72fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
 }
 
-/* Resource cards */
-.resource-card {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
+.eyebrow {
+    margin-bottom: 1.1rem;
+    color: var(--green);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hero__lead {
+    max-width: 61ch;
+    margin-bottom: 2rem;
+    color: var(--ink-soft);
+    font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.35rem;
     border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.resource-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+.button:hover {
+    transform: translateY(-2px);
 }
 
-/* Purple theme for youth cards */
-.btn-purple {
-    background-color: #9c27b0;
-    border-color: #9c27b0;
-    color: white;
+.button--primary {
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 0 10px 24px rgba(23, 107, 91, 0.18);
 }
 
-.btn-purple:hover {
-    background-color: #7b1fa2;
-    border-color: #7b1fa2;
+.button--primary:hover {
+    background: var(--green-dark);
+    box-shadow: 0 14px 30px rgba(23, 107, 91, 0.24);
 }
 
-.btn-outline-purple {
-    color: #9c27b0;
-    border-color: #9c27b0;
+.button--quiet {
+    border-color: var(--green);
+    background: transparent;
+    color: var(--green-dark);
 }
 
-.btn-outline-purple:hover {
-    background-color: #9c27b0;
-    border-color: #9c27b0;
-    color: white;
+.button--quiet:hover {
+    background: var(--sage-light);
 }
 
-.text-purple {
-    color: #9c27b0 !important;
+.button--dark {
+    align-self: flex-start;
+    background: var(--ink);
+    color: var(--white);
 }
 
-/* Buttons inside resource cards */
-.resource-card .btn {
-    border-radius: 25px;
-    font-weight: 600;
-    transition: all 0.3s ease;
+.button--dark:hover {
+    background: var(--green-deep);
 }
 
-.resource-card .btn:hover {
-    transform: scale(1.05);
+.button--emergency {
+    align-self: flex-start;
+    background: var(--white);
+    color: var(--red-dark);
 }
 
-/* Custom purple buttons */
-.btn-purple {
-    background-color: #9C27B0;
-    border-color: #9C27B0;
-    color: white;
+.button--emergency:hover {
+    background: #fff6f3;
 }
 
-.btn-purple:hover {
-    background-color: #7B1FA2;
-    border-color: #7B1FA2;
-    color: white;
+.hero__note {
+    max-width: 63ch;
+    margin: 1.35rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
 }
 
-/* Outline version of purple button (transparent background) */
-.btn-outline-purple {
-    color: #9C27B0;                /* Purple text */
-    border-color: #9C27B0;         /* Purple border */
+.route-card {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
+    background: var(--green-deep);
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
 }
 
-/* Outline purple button when hovering */
-.btn-outline-purple:hover {
-    background-color: #9C27B0;     /* Fills with purple */
-    border-color: #9C27B0;         /* Purple border */
-    color: white;                  /* Text turns white */
+.route-card::before {
+    content: '';
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 5rem;
+    height: 5rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
 }
 
-/* Cards that display positive affirmations and quotes */
-.affirmation-card {
-    background: white;             /* White background */
-    border-radius: 15px;           /* Rounded corners */
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);  /* Soft shadow */
-    transition: all 0.3s ease;     /* Smooth hover animation */
-    border-left: 5px solid var(--primary-color);  /* Colored left border */
+.route-card__kicker {
+    margin-bottom: 0.45rem;
+    color: #b9d9cf;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
-/* What happens when you hover over affirmation cards */
-.affirmation-card:hover {
-    transform: translateY(-5px);   /* Moves card up slightly */
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);  /* Bigger shadow */
-    border-left-color: var(--secondary-color);  /* Changes border color */
+.route-card h2 {
+    max-width: 11ch;
+    margin-bottom: 1.35rem;
+    font-family: Inter, Aptos, system-ui, sans-serif;
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
 }
 
-/* Every other affirmation card gets a different border color */
-.affirmation-card:nth-child(even) {
-    border-left-color: var(--secondary-color);  /* Green border for even cards */
+.route-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* When hovering over even-numbered cards */
-.affirmation-card:nth-child(even):hover {
-    border-left-color: var(--accent-color);  /* Orange border when hovering */
+.route-list li {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* Text styling inside quote blocks */
-.blockquote p {
-    color: var(--text-dark);       /* Dark text color */
-    margin-bottom: 0;              /* No space below quotes */
+.route-list a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 4.7rem;
+    color: var(--white);
+    text-decoration: none;
 }
 
-/* Adds space above each section when scrolling to it */
-section {
-    scroll-margin-top: 80px;       /* Accounts for fixed navigation bar */
+.route-list a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-/* Custom CSS Keyframe Animation - Defines how elements move when appearing */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;                /* Starts invisible (0 = transparent) */
-        transform: translateY(30px); /* Starts 30px below final position */
+.route-list__number {
+    color: #8fc3b4;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.route-list strong,
+.route-list small {
+    display: block;
+}
+
+.route-list strong {
+    font-size: 0.93rem;
+}
+
+.route-list small {
+    margin-top: 0.1rem;
+    color: #b9d9cf;
+    font-size: 0.76rem;
+}
+
+.section {
+    padding: clamp(5rem, 10vw, 9rem) 0;
+}
+
+.section--light {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.section--sage {
+    background: var(--sage);
+}
+
+.section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 0.65fr);
+    align-items: end;
+    gap: 2.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.section-heading h2 {
+    max-width: 14ch;
+    margin-bottom: 0;
+}
+
+.section-heading > p {
+    max-width: 49ch;
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+}
+
+.section-heading--narrow h2 {
+    max-width: 12ch;
+}
+
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.support-card {
+    display: flex;
+    min-height: 29rem;
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    border-radius: var(--radius-md);
+    flex-direction: column;
+}
+
+.support-card h3 {
+    max-width: 14ch;
+    margin-bottom: 1rem;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Baskerville, Georgia, serif;
+    font-size: clamp(1.8rem, 2.7vw, 2.55rem);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+}
+
+.support-card > p:not(.support-card__label) {
+    margin-bottom: 1.5rem;
+}
+
+.support-card__label {
+    margin-bottom: auto;
+    padding-bottom: 3rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.support-card--emergency {
+    background: var(--red);
+    color: var(--white);
+}
+
+.support-card--emergency .support-card__label {
+    color: #f5d5cf;
+}
+
+.support-card--urgent {
+    background: var(--amber);
+    color: var(--ink);
+}
+
+.support-card--urgent .support-card__label {
+    color: #6b541d;
+}
+
+.support-card--listen {
+    background: var(--sage);
+    color: var(--ink);
+}
+
+.support-card--listen .support-card__label {
+    color: var(--green-dark);
+}
+
+.button-stack {
+    display: flex;
+    align-items: flex-start;
+    margin-top: auto;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.text-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.nation-guide {
+    margin-top: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+.nation-guide summary {
+    position: relative;
+    padding: 1.25rem 3.5rem 1.25rem 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nation-guide summary::-webkit-details-marker {
+    display: none;
+}
+
+.nation-guide summary::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    color: var(--green);
+    font-size: 1.6rem;
+    font-weight: 400;
+    transform: translateY(-50%);
+}
+
+.nation-guide[open] summary::after {
+    content: '−';
+}
+
+.nation-guide__content {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+}
+
+.nation-guide__content a {
+    display: grid;
+    min-height: 7rem;
+    padding: 1.25rem 1.5rem;
+    align-content: center;
+    text-decoration: none;
+}
+
+.nation-guide__content a + a {
+    border-left: 1px solid var(--line);
+}
+
+.nation-guide__content a:hover {
+    background: var(--sage-light);
+}
+
+.nation-guide__content strong,
+.nation-guide__content span {
+    display: block;
+}
+
+.nation-guide__content strong {
+    color: var(--green-dark);
+}
+
+.nation-guide__content span {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+}
+
+.path-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.path-card {
+    min-height: 25rem;
+    padding: clamp(1.7rem, 4vw, 3rem);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 253, 249, 0.52);
+}
+
+.path-card__icon {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: clamp(3.5rem, 7vw, 6rem);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--green);
+    font-size: 0.76rem;
+    font-weight: 700;
+    place-items: center;
+}
+
+.path-card h3 {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Baskerville, Georgia, serif;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    letter-spacing: -0.025em;
+}
+
+.path-card > p {
+    max-width: 54ch;
+    color: var(--ink-soft);
+}
+
+.link-list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link-list a {
+    color: var(--green-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.everyday-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 8vw, 8rem);
+}
+
+.everyday-intro {
+    align-self: start;
+    position: sticky;
+    top: 8rem;
+}
+
+.everyday-intro h2 {
+    max-width: 12ch;
+}
+
+.everyday-intro > p:not(.eyebrow) {
+    max-width: 52ch;
+    color: var(--ink-soft);
+}
+
+.everyday-intro blockquote {
+    margin: 2rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--green);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Baskerville, Georgia, serif;
+    font-size: 1.3rem;
+}
+
+.practice-list {
+    border-top: 1px solid rgba(23, 107, 91, 0.28);
+}
+
+.practice-list article {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 2.2rem 0;
+    border-bottom: 1px solid rgba(23, 107, 91, 0.28);
+}
+
+.practice-list article > span {
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.practice-list h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.08rem;
+}
+
+.practice-list p {
+    max-width: 58ch;
+    margin-bottom: 0;
+    color: var(--ink-soft);
+}
+
+.conversation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(3rem, 8vw, 8rem);
+}
+
+.conversation-grid h2 {
+    max-width: 10ch;
+}
+
+.conversation-lead {
+    max-width: 52ch;
+    margin-bottom: 1.8rem;
+    color: var(--ink-soft);
+}
+
+.conversation-steps {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.conversation-steps li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.conversation-steps li > span {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--green-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    place-items: center;
+}
+
+.conversation-steps strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.conversation-steps p {
+    margin-bottom: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.source-panel {
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+    background: var(--peach);
+}
+
+.source-panel__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 7vw, 7rem);
+}
+
+.source-panel h2 {
+    max-width: 10ch;
+    margin-bottom: 0;
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+}
+
+.source-panel__inner > div:last-child > p {
+    max-width: 55ch;
+    color: #654f43;
+}
+
+.source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+}
+
+.source-links a {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(101, 79, 67, 0.35);
+    border-radius: 999px;
+    color: #564036;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.source-links a:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.site-footer {
+    background: var(--green-deep);
+    color: var(--white);
+}
+
+.site-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.45fr);
+    gap: 4rem;
+    padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.brand--footer {
+    color: var(--white);
+}
+
+.brand--footer small {
+    color: #9bc8bb;
+}
+
+.site-footer__disclaimer {
+    max-width: 58ch;
+    margin: 1.5rem 0 0;
+    color: #b9d9cf;
+    font-size: 0.88rem;
+}
+
+.site-footer__help > p {
+    margin-bottom: 1rem;
+    color: #9bc8bb;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.site-footer__help > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    text-decoration: none;
+}
+
+.site-footer__help > a:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.site-footer__help span {
+    color: #9bc8bb;
+}
+
+.site-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    color: #9bc8bb;
+    font-size: 0.8rem;
+}
+
+.site-footer__bottom p {
+    margin: 0;
+}
+
+.site-footer__bottom a {
+    color: var(--white);
+    font-weight: 700;
+}
+
+@media (max-width: 960px) {
+    .hero__grid,
+    .everyday-grid,
+    .conversation-grid {
+        grid-template-columns: 1fr;
     }
-    to {
-        opacity: 1;                /* Ends fully visible (1 = opaque) */
-        transform: translateY(0);   /* Ends at normal position */
+
+    .hero__copy {
+        max-width: 46rem;
+    }
+
+    .route-card {
+        max-width: 42rem;
+    }
+
+    .section-heading {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .section-heading > p {
+        max-width: 62ch;
+    }
+
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .support-card {
+        min-height: 24rem;
+    }
+
+    .support-card__label {
+        padding-bottom: 2rem;
+    }
+
+    .everyday-intro {
+        position: static;
     }
 }
 
-/* Makes page scroll smoothly when clicking navigation links */
-html {
-    scroll-behavior: smooth;       /* Smooth scrolling instead of jumping */
-}
+@media (max-width: 760px) {
+    :root {
+        --shell: min(100% - 1.5rem, 42rem);
+    }
 
-/* Footer (bottom of page) styling */
-footer {
-    /* Creates gradient background from dark blue to lighter blue */
-    background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%) !important;
-}
+    html {
+        scroll-padding-top: 5rem;
+    }
 
-/* Links in the footer */
-footer a {
-    transition: color 0.3s ease;   /* Smooth color change on hover */
-}
+    .emergency-bar__inner {
+        align-items: flex-start;
+        padding-block: 0.7rem;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
 
-/* Footer links when hovering */
-footer a:hover {
-    color: #FFB74D !important;     /* Changes to orange color */
-}
+    .site-header__inner {
+        position: relative;
+        min-height: 4.6rem;
+    }
 
-/* RESPONSIVE DESIGN - Media queries change styles based on screen size */
+    .brand__mark {
+        width: 38px;
+        height: 38px;
+    }
 
-/* EXTRA SMALL DEVICES (Small phones, 576px and smaller) */
-/* @media is a CSS rule that applies styles only when certain conditions are met */
-@media (max-width: 575.98px) {
-    .hero-section {
-        min-height: 70vh;           /* Shorter hero section on small phones */
-        padding: 2rem 0;            /* Add padding top and bottom */
+    .brand small {
+        display: none;
     }
-    
-    .hero-section h1 {
-        font-size: 2rem;            /* Smaller heading for small screens */
-        margin-bottom: 1.5rem;      /* Space below heading */
-    }
-    
-    .hero-section p {
-        font-size: 1rem;            /* Normal size text */
-        margin-bottom: 2rem;        /* Space below paragraph */
-    }
-    
-    .hero-buttons .btn {
-        display: block;             /* Stack buttons vertically */
-        width: 100%;                /* Make buttons full width */
-        margin-bottom: 1rem;        /* Space between stacked buttons */
-        padding: 0.75rem 1rem;      /* Smaller button padding */
-        font-size: 0.9rem;          /* Smaller button text */
-    }
-    
-    .display-5 {
-        font-size: 2rem;            /* Smaller section headings */
-    }
-    
-    .tip-card,
-    .resource-card,
-    .affirmation-card {
-        margin-bottom: 1.5rem;      /* Less space between cards */
-    }
-    
-    .tip-card .card-body,
-    .resource-card,
-    .affirmation-card {
-        padding: 1.5rem;            /* Less padding inside cards */
-    }
-    
-    .navbar-brand {
-        font-size: 1.2rem;          /* Smaller navigation brand text */
-    }
-    
-    .fa-3x {
-        font-size: 2rem !important; /* Smaller large icons */
-    }
-    
-    .fa-2x {
-        font-size: 1.5rem !important; /* Smaller medium icons */
-    }
-}
 
-/* SMALL DEVICES (Large phones in landscape, 576px to 768px) */
-@media (min-width: 576px) and (max-width: 767.98px) {
-    .hero-section {
-        min-height: 80vh;           /* Taller hero section than small phones */
-        padding: 3rem 0;            /* More padding than small phones */
+    .js-enabled .nav-toggle {
+        display: inline-flex;
+        padding: 0.5rem 0.85rem;
     }
-    
-    .hero-section h1 {
-        font-size: 2.2rem;          /* Slightly bigger heading */
+
+    .primary-navigation {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: -0.75rem;
+        left: -0.75rem;
+        display: grid;
+        gap: 0;
+        padding: 0.65rem 0.75rem 1rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: var(--shadow-sm);
     }
-    
-    .hero-buttons .btn {
-        display: inline-block;      /* Buttons side by side again */
-        width: auto;                /* Buttons not full width */
-        margin-right: 1rem;         /* Space between buttons */
-        margin-bottom: 1rem;        /* Space below buttons */
+
+    .js-enabled .primary-navigation:not([data-open='true']) {
+        display: none;
     }
-    
-    .tip-card,
-    .resource-card,
-    .affirmation-card {
-        margin-bottom: 2rem;        /* More space between cards */
+
+    .primary-navigation a {
+        min-height: 3.1rem;
+        padding: 0.8rem 0.5rem;
+        border-bottom: 1px solid var(--line);
     }
-    
-    /* Adjusts spacing for two-column layout */
-    .col-md-6:nth-child(odd) {
-        padding-right: 0.75rem;     /* Less right padding for left column */
+
+    .hero {
+        padding-top: 3.8rem;
     }
-    
-    .col-md-6:nth-child(even) {
-        padding-left: 0.75rem;      /* Less left padding for right column */
+
+    h1 {
+        font-size: clamp(2.9rem, 13vw, 4rem);
+    }
+
+    .hero__grid {
+        gap: 3rem;
+    }
+
+    .route-card {
+        border-radius: var(--radius-md);
+    }
+
+    .nation-guide__content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nation-guide__content a:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .nation-guide__content a:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+    }
+
+    .path-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .path-card {
+        min-height: auto;
+    }
+
+    .path-card__icon {
+        margin-bottom: 3rem;
+    }
+
+    .source-panel__inner,
+    .site-footer__grid {
+        grid-template-columns: 1fr;
     }
 }
 
-/* MEDIUM DEVICES (Tablets, 768px to 992px) */
-@media (min-width: 768px) and (max-width: 991.98px) {
-    .hero-section {
-        min-height: 85vh;           /* Good height for tablets */
+@media (max-width: 560px) {
+    .button-row {
+        align-items: stretch;
+        flex-direction: column;
     }
-    
-    .hero-section h1 {
-        font-size: 2.8rem;          /* Larger heading for tablets */
+
+    .button-row .button {
+        width: 100%;
     }
-    
-    .hero-buttons .btn {
-        margin-right: 1rem;         /* Space between buttons */
-        padding: 0.75rem 2rem;      /* More padding inside buttons */
+
+    .route-list a {
+        min-height: 5.2rem;
     }
-    
-    .tip-card,
-    .resource-card {
-        height: 100%;               /* Makes all cards same height */
-        margin-bottom: 2rem;        /* Space below cards */
+
+    .support-card {
+        min-height: 26rem;
     }
-    
-    .affirmation-card {
-        margin-bottom: 1.5rem;      /* Less space for affirmation cards */
+
+    .nation-guide__content {
+        grid-template-columns: 1fr;
     }
-    
-    /* Flexbox properties for equal height cards */
-    .tip-card .card-body {
-        display: flex;              /* Use flexbox layout */
-        flex-direction: column;     /* Stack content vertically */
-        justify-content: space-between; /* Spread content evenly (pushes button to bottom) */
+
+    .nation-guide__content a + a,
+    .nation-guide__content a:nth-child(odd) {
+        border-top: 1px solid var(--line);
+        border-left: 0;
     }
-    
-    .resource-card {
-        display: flex;              /* Use flexbox for resource cards too */
-        flex-direction: column;     /* Stack content vertically */
-        justify-content: space-between; /* Spread content evenly */
+
+    .practice-list article,
+    .conversation-steps li {
+        grid-template-columns: 2.5rem 1fr;
     }
-    
-    /* Navigation adjustments for tablets */
-    .navbar-nav {
-        text-align: center;         /* Center navigation items */
-    }
-    
-    .navbar-nav .nav-link {
-        padding: 0.75rem 1rem;      /* More padding around nav links */
+
+    .site-footer__bottom {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
-/* LARGE DEVICES (Small desktops, 992px to 1200px) */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-    .hero-section {
-        min-height: 90vh;           /* Tall hero section for desktops */
-    }
-    
-    .hero-section h1 {
-        font-size: 3.2rem;          /* Large heading for desktop */
-    }
-    
-    .hero-buttons .btn {
-        padding: 1rem 2.5rem;       /* Big buttons with lots of padding */
-        margin-right: 1.5rem;       /* More space between buttons */
-    }
-    
-    .tip-card,
-    .resource-card,
-    .affirmation-card {
-        margin-bottom: 2rem;        /* Standard space between cards */
-    }
-    
-    /* Better spacing for three-column layout on desktop */
-    .col-lg-4 {
-        padding: 0 1rem;            /* Space between columns */
-    }
-    
-    .container {
-        max-width: 1140px;          /* Maximum width for content */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
 
-/* EXTRA LARGE DEVICES (Large desktops, 1200px and bigger) */
-@media (min-width: 1200px) {
-    .hero-section {
-        min-height: 100vh;          /* Full screen height */
-    }
-    
-    .hero-section h1 {
-        font-size: 3.5rem;          /* Biggest heading size */
-    }
-    
-    .hero-buttons .btn {
-        padding: 1.2rem 3rem;       /* Very large buttons */
-        margin-right: 2rem;         /* Lots of space between buttons */
-        font-size: 1.1rem;          /* Slightly bigger button text */
-    }
-    
-    .container {
-        max-width: 1320px;          /* Maximum width for large screens */
-    }
-    
-    /* Extra spacing and padding for large screens */
-    .tip-card .card-body,
-    .resource-card,
-    .affirmation-card {
-        padding: 2.5rem;            /* Lots of padding inside cards */
-    }
-    
-    .py-5 {
-        padding-top: 4rem !important;    /* More top padding for sections */
-        padding-bottom: 4rem !important; /* More bottom padding for sections */
-    }
-    
-    .mb-5 {
-        margin-bottom: 4rem !important;  /* More space below elements */
-    }
-}
-
-/* LANDSCAPE PHONES (When phone is turned sideways) */
-/* This targets devices with short height regardless of width */
-@media (max-height: 600px) and (orientation: landscape) {
-    .hero-section {
-        min-height: 100vh;          /* Use full screen height */
-        padding: 1rem 0;            /* Less padding to save space */
-    }
-    
-    .hero-section h1 {
-        font-size: 2rem;            /* Smaller heading for short screens */
-        margin-bottom: 1rem;        /* Less space below heading */
-    }
-    
-    .hero-section p {
-        font-size: 0.9rem;          /* Smaller paragraph text */
-        margin-bottom: 1.5rem;      /* Less space below paragraph */
-    }
-    
-    .hero-buttons .btn {
-        padding: 0.5rem 1.5rem;     /* Smaller buttons */
-        font-size: 0.9rem;          /* Smaller button text */
-    }
-}
-
-/* PRINT STYLES (When someone prints the webpage) */
-/* @media print applies styles only when printing the page */
 @media print {
-    .hero-section,
-    .navbar,
-    footer {
-        display: none;              /* Hide these sections when printing */
+    .emergency-bar,
+    .site-header,
+    .button,
+    .source-panel,
+    .site-footer {
+        display: none !important;
     }
-    
-    .tip-card,
-    .resource-card,
-    .affirmation-card {
-        break-inside: avoid;        /* Don't break cards across pages */
-        box-shadow: none;           /* Remove shadows for printing */
-        border: 1px solid #ddd;     /* Add simple border for print */
+
+    body {
+        background: #fff;
+        color: #000;
+        font-size: 11pt;
     }
-    
-    /* CSS content property - Automatically adds text after elements */
-    a[href^="http"]:after {
-        content: " (" attr(href) ")"; /* Adds URL in parentheses after links */
-        font-size: 0.8rem;          /* Small text for URLs */
-        color: #666;                /* Gray color for URLs */
+
+    .hero,
+    .section {
+        padding: 1.5rem 0;
+        background: #fff;
     }
-}
 
-/* ACCESSIBILITY - Makes website usable for everyone */
-.btn:focus,
-.nav-link:focus {
-    /* Adds visible outline when using keyboard navigation (Tab key) */
-    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.3);
-}
+    .hero__grid,
+    .support-grid,
+    .path-grid,
+    .everyday-grid,
+    .conversation-grid {
+        display: block;
+    }
 
-/* LOADING ANIMATIONS - Makes cards appear smoothly when page loads */
-.tip-card,
-.resource-card,
-.affirmation-card {
-    animation: fadeInUp 0.6s ease-out;  /* Slides up from bottom */
-}
-
-/* ICON HOVER EFFECTS - Makes icons fun to interact with */
-.fa-heart:hover,
-.fa-sun:hover,
-.fa-star:hover,
-.fa-dove:hover {
-    animation: pulse 1s infinite;        /* Makes icons pulse when hovering */
-}
-
-/* PULSE ANIMATION - Makes icons grow and shrink repeatedly */
-@keyframes pulse {
-    0% { transform: scale(1); }          /* Normal size at start */
-    50% { transform: scale(1.1); }       /* 10% bigger in middle */
-    100% { transform: scale(1); }        /* Back to normal size at end */
+    .route-card,
+    .support-card,
+    .path-card {
+        min-height: 0;
+        margin-bottom: 1rem;
+        border: 1px solid #999;
+        background: #fff;
+        color: #000;
+        box-shadow: none;
+        break-inside: avoid;
+    }
 }
